@@ -101,6 +101,77 @@ This check also runs every Monday through
 modify production rules automatically; a new dated regulation must be reviewed
 and created in Strapi.
 
+## Official product pages
+
+Each localized `Set` has its own product type, pre-release and release dates,
+MSRP, contents, rarity breakdown, official notes, source URL and product gallery.
+Those values are per language because Bandai's French, English and Japanese
+releases can differ in date, price and packaging.
+
+The synchronizer resolves the public Bandai page from the product code and
+language, then writes only non-empty facts. It never clears a manual value when
+the source does not expose it. Start with a report:
+
+```bash
+npm run sets:sync-official-products
+```
+
+Audit a single product while checking a new release:
+
+```bash
+npm run sets:sync-official-products -- --language FR --code OP17
+```
+
+After checking `.tmp/reports/official-set-products-dry-run.json`, write the
+verified facts:
+
+```bash
+npm run sets:sync-official-products -- --write
+```
+
+`.github/workflows/sync-official-set-products.yml` runs this every Monday at
+07:15 UTC and can be dispatched manually. Before enabling it, add `STRAPI_URL`
+and a Sets-only `STRAPI_API_TOKEN` as repository secrets.
+
+## Official product pages
+
+Each localized `Set` can hold its own product type, pre-release and release dates,
+MSRP, contents, rarity breakdown, official notes, official source URL and product
+gallery. These fields are per language: Bandai's French, English and Japanese
+releases do not necessarily share a date, price or packaging.
+
+The public product page synchronizer resolves the official page from the product
+code and language, then extracts only non-empty facts. It never clears a manual
+value because a source page failed to expose it. Start with a report:
+
+```bash
+npm run sets:sync-official-products
+```
+
+Limit an audit while checking a new product:
+
+```bash
+npm run sets:sync-official-products -- --language FR --code OP17
+```
+
+Check the Sets selected by the command without requesting Bandai:
+
+```bash
+npm run sets:sync-official-products -- --inspect
+```
+
+After reviewing `.tmp/reports/official-set-products-dry-run.json`, write the
+verified facts:
+
+```bash
+npm run sets:sync-official-products -- --write
+```
+
+`.github/workflows/sync-official-set-products.yml` runs the same command every
+Monday at 07:15 UTC and can be launched manually. Set `STRAPI_URL` and
+`STRAPI_API_TOKEN` as repository secrets before enabling it; the token must be
+limited to updating Sets only.
+
 ## Batch Media Library uploads
 
 For large card image folders, prefer the batch command over the Strapi admin UI.

@@ -42,6 +42,37 @@
     "releaseDate": {
       "type": "date"
     },
+    "preReleaseDate": {
+      "type": "date"
+    },
+    "productType": {
+      "type": "enumeration",
+      "enum": [
+        "BOOSTER",
+        "STARTER_DECK",
+        "PREMIUM_BOOSTER",
+        "EXTRA_BOOSTER",
+        "OTHER"
+      ]
+    },
+    "msrp": {
+      "type": "string"
+    },
+    "contents": {
+      "type": "text"
+    },
+    "rarityBreakdown": {
+      "type": "text"
+    },
+    "officialNotes": {
+      "type": "text"
+    },
+    "officialProductUrl": {
+      "type": "string"
+    },
+    "officialProductUpdatedAt": {
+      "type": "datetime"
+    },
     "image": {
       "type": "media",
       "multiple": false,
@@ -50,6 +81,13 @@
         "files",
         "videos",
         "audios"
+      ]
+    },
+    "productImages": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images"
       ]
     },
     "key": {

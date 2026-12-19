@@ -16,18 +16,19 @@ export default factories.createCoreController('api::set.set', ({ strapi }) => ({
       where,
       select: ['documentId', 'cardId'],
       populate: {
-        set: { select: ['documentId', 'name', 'language', 'code', 'key'] },
+        set: { select: ['documentId', 'name', 'slug', 'language', 'code', 'key'] },
       },
       orderBy: { cardId: 'asc' },
     });
 
     const sets = await strapi.db.query('api::set.set').findMany({
       where: { language, isLegacy: false },
-      select: ['name', 'code', 'language', 'key', 'labelFr', 'labelJp'],
+      select: ['name', 'slug', 'code', 'language', 'key', 'labelFr', 'labelJp'],
       populate: { image: { select: ['url', 'alternativeText', 'formats'] } },
     });
     const summaries = new Map(sets.map(set => [set.key, {
       name: set.name,
+      slug: set.slug,
       code: set.code,
       language: set.language,
       key: set.key,
@@ -48,6 +49,7 @@ export default factories.createCoreController('api::set.set', ({ strapi }) => ({
       }
       summaries.set(key, {
         name: entry.set.name,
+        slug: entry.set.slug,
         language: entry.set.language,
         key,
         code: entry.set.code,

@@ -1108,6 +1108,7 @@ export interface ApiSetSet extends Struct.CollectionTypeSchema {
   };
   attributes: {
     code: Schema.Attribute.String;
+    contents: Schema.Attribute.Text;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1123,8 +1124,18 @@ export interface ApiSetSet extends Struct.CollectionTypeSchema {
     localizations: Schema.Attribute.Relation<'oneToMany', 'api::set.set'> &
       Schema.Attribute.Private;
     mediaFolderId: Schema.Attribute.Integer & Schema.Attribute.Unique;
+    msrp: Schema.Attribute.String;
     name: Schema.Attribute.String;
+    officialNotes: Schema.Attribute.Text;
+    officialProductUpdatedAt: Schema.Attribute.DateTime;
+    officialProductUrl: Schema.Attribute.String;
+    preReleaseDate: Schema.Attribute.Date;
+    productImages: Schema.Attribute.Media<'images', true>;
+    productType: Schema.Attribute.Enumeration<
+      ['BOOSTER', 'STARTER_DECK', 'PREMIUM_BOOSTER', 'EXTRA_BOOSTER', 'OTHER']
+    >;
     publishedAt: Schema.Attribute.DateTime;
+    rarityBreakdown: Schema.Attribute.Text;
     releaseDate: Schema.Attribute.Date;
     slug: Schema.Attribute.UID<'name'>;
     updatedAt: Schema.Attribute.DateTime;

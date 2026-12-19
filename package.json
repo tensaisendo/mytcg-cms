@@ -10,6 +10,7 @@
     "sets:audit-names-fr": "python scripts/audit-official-set-names.py",
     "sets:apply-names-fr": "node scripts/apply-official-set-names.cjs",
     "sets:link-images": "node scripts/link-set-images.cjs",
+    "sets:sync-official-products": "node scripts/sync-official-set-products.cjs",
     "sets:migrate-editions": "node scripts/migrate-set-editions.cjs",
     "test:set-editions": "node --test tests/set-editions.test.cjs",
     "build": "strapi build",
